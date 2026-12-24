@@ -617,8 +617,8 @@ footer.premium-footer:after{content:"";position:absolute;width:420px;height:420p
 .dental-learning-controls button{width:34px;height:34px;border:1px solid #b8d4e6;border-radius:50%;background:rgba(255,255,255,.78);color:#1556ad;cursor:pointer;box-shadow:0 5px 14px rgba(19,82,124,.08);transition:.22s}
 .dental-learning-controls button:hover,.dental-learning-controls button:focus-visible{transform:translateY(-2px);border-color:#55b1d8;box-shadow:0 8px 18px rgba(19,82,124,.12),0 0 14px rgba(67,217,242,.16)}
 .dental-learning-controls span b{color:#1556ad}
-@keyframes dental-learning-particle{50%{transform:translateY(-12px);opacity:.45}}
 @keyframes dental-learning-dot{50%{box-shadow:0 0 18px rgba(67,217,242,.95);transform:scale(1.12)}}
+@keyframes dental-learning-particle{50%{transform:translateY(-12px);opacity:.45}}
 @keyframes dental-learning-scan{0%{top:-4%}100%{top:104%}}
 @keyframes dental-learning-shimmer{0%{left:-35%;opacity:0}20%{opacity:1}100%{left:115%;opacity:0}}
 @keyframes dental-learning-radar{0%{transform:scale(.4);opacity:.8}100%{transform:scale(1.8);opacity:0}}
@@ -631,7 +631,7 @@ footer.premium-footer:after{content:"";position:absolute;width:420px;height:420p
   .dental-learning-shell .section-heading{margin-bottom:24px}
 }
 @media(prefers-reduced-motion:reduce){
-  .dental-learning-particle,.dental-learning-shell .section-heading .eyebrow:before,.dental-visual-scan,.dental-visual-card:hover:after{animation:none!important}
+  .dental-learning-shell .section-heading .eyebrow:before,.dental-visual-scan,.dental-visual-card:hover:after{animation:none!important}
   .dental-visual-card,.dental-visual-card:hover,.dental-visual-card:focus-visible,.dental-visual-card.active{transform:none!important}
 }
 
@@ -1102,8 +1102,13 @@ footer.premium-footer:after{content:"";position:absolute;width:420px;height:420p
   box-shadow:0 24px 52px rgba(25,73,111,.16),inset 0 0 42px rgba(106,185,220,.06);
 }
 .care-explorer-visual>img{
+  position:absolute;
+  inset:0;
   z-index:3;
-  object-fit:contain;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
   transform:none;
   filter:drop-shadow(0 18px 28px rgba(2,22,53,.28));
 }
