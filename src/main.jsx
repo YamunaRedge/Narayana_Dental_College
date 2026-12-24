@@ -435,6 +435,25 @@ function SectionTitle({ eyebrow, title, text, action }) {
   return <div className="section-heading"><div><span className="eyebrow">{eyebrow}</span><h2>{title}</h2>{text && <p>{text}</p>}</div>{action}</div>;
 }
 
+function AcademicShowcase() {
+  return <div className="academic-showcase" aria-label="Narayana dental precision and institutional highlights">
+    <div className="academic-crest" aria-label="Narayana Dental College Est. 2001 crest">
+      <img src="/dental-images/Gemini_Generated_Image_77401c1d43673422.png" alt="Narayana Dental College circular college crest" />
+    </div>
+    <div className="academic-scan">
+      <div className="academic-scan-grid" aria-hidden="true" />
+      <div className="scan-brackets" aria-hidden="true"><i /><i /><i /><i /></div>
+      <img src="/dental-images/Gemini_Generated_Image_df7f01f40152c06a.png" alt="Animated-style wireframe dental molar precision scan" />
+      <div className="academic-particles" aria-hidden="true"><i /><i /><i /><i /><i /></div>
+    </div>
+    <div className="academic-stats">
+      <div><strong><span className="stat-dot" />25+</strong><small>Years of Excellence</small></div>
+      <div><strong><span className="stat-check">✓</span>DCI</strong><small>Recognized Institution</small></div>
+      <div><strong><svg className="chair-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v8h9l2 7M7 13H4v-3M9 9h8M12 13v5M8 18h12" /></svg>100+</strong><small>Clinical Chairs</small></div>
+    </div>
+  </div>;
+}
+
 function Hero() {
   const [anatomyOpen, setAnatomyOpen] = useState(false);
   const heroVisualRef = useRef(null);
@@ -698,7 +717,7 @@ function Home() {
   ];
   return <>
     <Hero/><HighlightStrip/><HomeHighlights/><NewsTicker/><QuickAccess/>
-    <section className="section"><div className="shell"><SectionTitle eyebrow="About NDCH" title="A foundation for skilled, ethical dental professionals" text="Narayana Dental College & Hospital began in 2001 and continues to build an excellent learning environment through clinical facilities, academic discipline and patient care."/><div className="about-grid"><div className="about-image"><img src={`${LOCAL_IMAGES}/campus-hero.jpg`} alt="Narayana Dental College campus" loading="lazy" /><div className="image-badge"><strong>Since 2001</strong><span>Dental Education & Care</span></div></div><div className="about-copy"><div className="mini-label">Our Purpose</div><h3>Learning grounded in science, ethics and service.</h3><p>The college prepares dental professionals for responsible practice and community service through foundational sciences, clinical exposure and a strong culture of patient care.</p><div className="feature-list"><div><span>01</span><b>Clinical Excellence</b></div><div><span>02</span><b>Academic Rigor</b></div><div><span>03</span><b>Community Impact</b></div></div><Link className="text-link" to="/profile.php">Discover our profile <b>→</b></Link></div></div></div></section>
+    <section className="section about-section"><div className="shell"><SectionTitle eyebrow="About Narayana Dental College & Hospital" title="A foundation for skilled, ethical dental professionals" text="Narayana Dental College & Hospital began in 2001 and continues to build an excellent learning environment through clinical facilities, academic discipline and patient care." action={<AcademicShowcase/>}/><div className="about-grid"><div className="about-image"><img src={`${LOCAL_IMAGES}/campus-hero.jpg`} alt="Narayana Dental College campus" loading="lazy" /><div className="image-badge"><strong>Since 2001</strong><span>Dental Education & Care</span></div></div><div className="about-copy"><div className="mini-label">Our Purpose</div><h3>Learning grounded in science, ethics and service.</h3><p>The college prepares dental professionals for responsible practice and community service through foundational sciences, clinical exposure and a strong culture of patient care.</p><div className="feature-list"><div><span>01</span><b>Clinical Excellence</b></div><div><span>02</span><b>Academic Rigor</b></div><div><span>03</span><b>Community Impact</b></div></div><Link className="text-link" to="/profile.php">Discover our profile <b>→</b></Link></div></div></div></section>
     <section className="section soft"><div className="shell"><SectionTitle eyebrow="Academic Programs" title="Comprehensive dental education" action={<div className="heading-actions"><Link className="btn outline" to="/undergraduate.php">UG Program</Link><Link className="btn outline" to="/postgraduate.php">PG Program</Link></div>}/><div className="program-grid"><article><span>BDS</span><h3>Undergraduate Program</h3><p>Foundational and clinical dental education aligned with university requirements.</p><Link to="/undergraduate.php">Explore UG →</Link></article><article><span>MDS</span><h3>Postgraduate Programs</h3><p>Specialized advanced training across established dental disciplines.</p><Link to="/postgraduate.php">Explore PG →</Link></article><article><span>CPD</span><h3>Academic Development</h3><p>Academic calendars, committees and continuing dental education resources.</p><Link to="/CDE.php">View resources →</Link></article></div></div></section>
     <CareExplorer/><DentalVisualHighlights/>
     <section className="section department-showcase-section"><div className="shell department-showcase-shell"><DepartmentShowcase/></div></section>
@@ -739,7 +758,35 @@ function Home() {
         </div>
       </div>
     </section>
-    <section className="section"><div className="shell"><SectionTitle eyebrow="Campus Life & Patient Care" title="Learn, live and care at NDCH" text="Institutional photographs show the campus and clinical learning environment."/><div className="campus-grid"><Link className="campus-main" to="/campus.php"><img src={`${LOCAL_IMAGES}/campus-hero.jpg`} alt="Narayana Dental College campus" loading="lazy"/> <div><span>Campus Experience</span><b>Explore Campus →</b></div></Link><Link className="campus-main clinical-photo" to="/college&hospital.php"><img src={`${LOCAL_IMAGES}/clinical-care.jpg`} alt="Dental clinical treatment at Narayana Dental College" loading="lazy"/> <div><span>Clinical Learning</span><b>Patient care environment →</b></div></Link></div></div></section>
+    <section className="section campus-life-section" aria-labelledby="campus-life-title">
+      <div className="campus-life-shell">
+        <header className="campus-life-heading">
+          <span className="campus-life-eyebrow">Campus Life &amp; Patient Care</span>
+          <h2 id="campus-life-title">Learn, live and care at NDCH</h2>
+          <p>Institutional photographs show the campus and clinical learning environment.</p>
+        </header>
+        <div className="campus-life-grid">
+          <Link className="campus-life-card campus-life-card--campus" to="/campus.php">
+            <img src={`${LOCAL_IMAGES}/campus-hero.jpg`} alt="Narayana Dental College campus" loading="lazy" />
+            <span className="campus-life-badge">NDCH Campus</span>
+            <div className="campus-life-scrim" aria-hidden="true" />
+            <div className="campus-life-copy">
+              <span>Campus Experience</span>
+              <b>Explore Campus <i aria-hidden="true">→</i></b>
+            </div>
+          </Link>
+          <Link className="campus-life-card campus-life-card--clinical" to="/college&hospital.php">
+            <img src={`${LOCAL_IMAGES}/clinical-care.jpg`} alt="Dental clinical treatment at Narayana Dental College" loading="lazy" />
+            <span className="campus-life-badge">DCI Clinical Wing</span>
+            <div className="campus-life-scrim" aria-hidden="true" />
+            <div className="campus-life-copy">
+              <span>Clinical Learning</span>
+              <b>Patient care environment <i aria-hidden="true">→</i></b>
+            </div>
+          </Link>
+        </div>
+      </div>
+    </section>
     <section className="section soft"><div className="shell"><SectionTitle eyebrow="News & Announcements" title="Latest from our campus" action={<Link className="text-link" to="/events.php">View all events <b>→</b></Link>}/><div className="news-grid">{news.map(([title,href,category,text,image])=>href.endsWith(".pdf")?<ExternalLink href={`${BASE}/pdf/${href}`} className="news-card" key={title}><div className="news-image"><img src={image} alt="" /><span>{category}</span></div><div><h3>{title}</h3><p>{text}</p><b>View update →</b></div></ExternalLink>:<Link className="news-card" to={`/${href}`} key={title}><div className="news-image"><img src={image} alt="" /><span>{category}</span></div><div><h3>{title}</h3><p>{text}</p><b>View update →</b></div></Link>)}</div></div></section>
     <section className="section resources"><div className="shell"><SectionTitle eyebrow="Institutional Resources" title="Transparent access to institutional information"/><div className="resource-grid"><ExternalLink href={`${BASE}/naac.php`}><span>NAAC</span><b>Accreditation & documentation</b><i>↗</i></ExternalLink><ExternalLink href={`${BASE}/pdf/NIRF-Narayana.pdf`}><span>NIRF</span><b>Ranking reports & data</b><i>↗</i></ExternalLink><Link to="/mandatory_disclosure.php"><span>Disclosures</span><b>Mandatory institutional reports</b><i>›</i></Link><Link to="/annual-reports.php"><span>Reports</span><b>Annual reports & policies</b><i>›</i></Link></div></div></section>
   </>;
