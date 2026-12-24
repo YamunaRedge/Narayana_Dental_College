@@ -357,6 +357,12 @@ function Header() {
   const location = useLocation();
   useEffect(() => { setOpen(false); setDrawer(false); }, [location.pathname]);
   useEffect(() => {
+    if (!drawer) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => { document.body.style.overflow = previousOverflow; };
+  }, [drawer]);
+  useEffect(() => {
     const closeOnEscape = event => {
       if (event.key === "Escape") {
         setOpen(false);
@@ -367,6 +373,7 @@ function Header() {
     return () => window.removeEventListener("keydown", closeOnEscape);
   }, []);
   return (
+    <>
     <header className="site-header">
       <div className="topbar">
         <div className="shell topbar-inner">
@@ -393,8 +400,34 @@ function Header() {
           <button className="menu-btn" onClick={() => setDrawer(true)} aria-label="Open navigation" aria-expanded={drawer} aria-controls="mobile-navigation">☰</button>
         </div>
       </div>
-      {drawer && <div className="drawer-backdrop" onClick={() => setDrawer(false)}><aside className="drawer" id="mobile-navigation" aria-label="Mobile navigation" onClick={e => e.stopPropagation()}><button className="drawer-close" onClick={() => setDrawer(false)} aria-label="Close navigation">×</button><Link to="/" className="drawer-brand">Narayana Dental</Link>{navGroups.map(g => <details key={g.title}><summary>{g.title}</summary>{g.items.map(([name, href]) => href.startsWith("http") ? <ExternalLink href={href} key={name}>{name}</ExternalLink> : href.startsWith("/") ? <ExternalLink href={`${BASE}${href}`} key={name}>{name}</ExternalLink> : <Link to={`/${href}`} key={name}>{name}</Link>)}</details>) }<Link to="/events.php">Events</Link><Link to="/contactus.php">Contact Us</Link></aside></div>}
     </header>
+    {drawer && (
+      <div className="drawer-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) setDrawer(false); }} onTouchStart={event => { if (event.target === event.currentTarget) setDrawer(false); }}>
+        <aside className="drawer" id="mobile-navigation" role="dialog" aria-modal="true" aria-label="Mobile navigation" onClick={event => event.stopPropagation()}>
+          <div className="drawer-header">
+            <Link to="/" className="drawer-brand" onClick={() => setDrawer(false)}>Narayana Dental</Link>
+            <button className="drawer-close" onClick={() => setDrawer(false)} aria-label="Close navigation">×</button>
+          </div>
+          <nav className="drawer-nav" aria-label="Mobile navigation">
+            {navGroups.map(group => (
+              <details key={group.title}>
+                <summary>{group.title}</summary>
+                <div className="drawer-submenu">
+                  {group.items.map(([name, href]) => href.startsWith("http")
+                    ? <ExternalLink href={href} key={name} onClick={() => setDrawer(false)}>{name}</ExternalLink>
+                    : href.startsWith("/")
+                      ? <ExternalLink href={`${BASE}${href}`} key={name} onClick={() => setDrawer(false)}>{name}</ExternalLink>
+                      : <Link to={`/${href}`} key={name} onClick={() => setDrawer(false)}>{name}</Link>)}
+                </div>
+              </details>
+            ))}
+            <Link to="/events.php" onClick={() => setDrawer(false)}>Events</Link>
+            <Link to="/contactus.php" onClick={() => setDrawer(false)}>Contact Us</Link>
+          </nav>
+        </aside>
+      </div>
+    )}
+    </>
   );
 }
 
