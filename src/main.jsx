@@ -673,6 +673,7 @@ function Home() {
       <div className="research-grid-wash" aria-hidden="true" />
       <div className="shell research-showcase-shell">
         <div className="research-panel">
+          <img className="research-campus-background" src="/images/institutional/campus-hero.jpg" alt="" aria-hidden="true" />
           <div className="research-copy">
             <span className="research-eyebrow"><i aria-hidden="true" /> Research &amp; Innovation</span>
             <h2>Advancing evidence-based<br/>dental science</h2>
