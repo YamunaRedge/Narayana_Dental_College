@@ -374,7 +374,7 @@ function Header() {
   }, []);
   return (
     <>
-    <header className="site-header">
+    <header className={`site-header${location.pathname === "/" ? "" : " interior-header"}`}>
       <div className="topbar">
         <div className="shell topbar-inner">
           <span>Nellore, Andhra Pradesh</span>
@@ -895,7 +895,6 @@ function AboutPage({ slug, title, description }) {
     <section className="page-hero about-page-hero">
       <div className="shell page-hero-layout">
         <div className="page-hero-copy">
-          <nav className="breadcrumbs" aria-label="Breadcrumb"><Link to="/">Home</Link><span aria-hidden="true">/</span><span>About Us</span><span aria-hidden="true">/</span><span aria-current="page">{title}</span></nav>
           <span>About Us</span><h1>{title}</h1><p>{description}</p>
         </div>
       </div>
@@ -1086,6 +1085,75 @@ const institutionalModules = {
   ]
 };
 
+const campusGalleryItems = [
+  { title: "Narayana Dental College campus", category: "Campus", src: `${LOCAL_IMAGES}/campus-hero.jpg`, alt: "Narayana Dental College campus building." },
+  { title: "Clinical dental care", category: "Clinical", src: `${LOCAL_IMAGES}/clinical-care.jpg`, alt: "Dental clinical treatment at Narayana Dental College." },
+  { title: "College community", category: "Community", src: `${LOCAL_IMAGES}/college-community.jpg`, alt: "Students and members of the Narayana Dental College community." },
+  { title: "Sports Meet 2025", category: "Events", src: `${LOCAL_IMAGES}/sports-meet-2025.jpg`, alt: "Narayana Dental College students at the 2025 inter-college sports meet." },
+  { title: "College Fest", category: "Events", src: `${LOCAL_IMAGES}/college-fest-2026.jpg`, alt: "Narayana Dental College campus fest." },
+  { title: "Independence Day", category: "Events", src: `${LOCAL_IMAGES}/independence-day-2026.jpg`, alt: "Independence Day celebration at Narayana Dental College." },
+  { title: "Department awareness exhibition", category: "Community", src: `${LOCAL_IMAGES}/conservative-dentistry-1.jpg`, alt: "Dental awareness exhibition hosted by the Conservative Dentistry department." },
+  { title: "Dental health education display", category: "Community", src: `${LOCAL_IMAGES}/conservative-dentistry-3.jpg`, alt: "Dental health education display at the department event." },
+  { title: "Department event", category: "Community", src: `${LOCAL_IMAGES}/conservative-dentistry-4.jpg`, alt: "Narayana Conservative Dentistry department event." }
+];
+
+function CampusGallery() {
+  const [category, setCategory] = useState("All");
+  const [selectedImage, setSelectedImage] = useState(null);
+  const dialogRef = useRef(null);
+  const categories = ["All", ...new Set(campusGalleryItems.map(item => item.category))];
+  const visibleImages = category === "All"
+    ? campusGalleryItems
+    : campusGalleryItems.filter(item => item.category === category);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!selectedImage || !dialog || typeof dialog.showModal !== "function") return undefined;
+    dialog.showModal();
+    return () => {
+      if (dialog.open) dialog.close();
+    };
+  }, [selectedImage]);
+
+  return <section className="campus-gallery" aria-label="Campus and events gallery">
+    <div className="gallery-filter" role="group" aria-label="Filter gallery by category">
+      {categories.map(item => <button type="button" key={item} aria-pressed={category === item} onClick={() => setCategory(item)}>{item}</button>)}
+    </div>
+    <div className="campus-gallery-grid">
+      {visibleImages.map(item => <button className="campus-gallery-item" type="button" key={item.src} onClick={() => setSelectedImage(item)} aria-label={`View image: ${item.title}`}>
+        <img src={item.src} alt={item.alt} loading="lazy" />
+        <span><small>{item.category}</small><b>{item.title}</b><i aria-hidden="true">↗</i></span>
+      </button>)}
+    </div>
+    {selectedImage && <dialog className="gallery-lightbox" ref={dialogRef} aria-labelledby="gallery-lightbox-title" onCancel={event => { event.preventDefault(); setSelectedImage(null); }}>
+      <button className="gallery-lightbox-close" type="button" onClick={() => setSelectedImage(null)} aria-label="Close image viewer">×</button>
+      <img src={selectedImage.src} alt={selectedImage.alt} />
+      <div><span>{selectedImage.category}</span><h3 id="gallery-lightbox-title">{selectedImage.title}</h3></div>
+    </dialog>}
+  </section>;
+}
+
+const campusEvents = [
+  { title: "SPORTS MEET 2025", category: "Sports meet", date: "2025", description: "State-level inter-college sports meet update.", image: `${LOCAL_IMAGES}/sports-meet-2025.jpg`, href: `${BASE}/SPORTS-MEET-2025.php`, internal: true },
+  { title: "College Fest", category: "Campus Life", date: "18 June 2026", description: "College Fest Inauguration Day.", image: `${LOCAL_IMAGES}/college-fest-2026.jpg`, href: `${BASE}/pdf/College_Fest_Inauguration-18-06-2026.pdf` },
+  { title: "Independence Day", category: "Celebration", date: "15 August 2026", description: "Independence Day Celebration.", image: `${LOCAL_IMAGES}/independence-day-2026.jpg`, href: `${BASE}/pdf/Independence_Day-15-08-2026.pdf` }
+];
+
+function CampusEventsArchive() {
+  return <section className="campus-events-archive" aria-label="Campus events">
+    <div className="campus-events-grid">
+      {campusEvents.map(event => <article className="campus-event-card" key={event.title}>
+        <img src={event.image} alt="" loading="lazy" />
+        <div><span>{event.category} · {event.date}</span><h3>{event.title}</h3><p>{event.description}</p>
+          {event.internal
+            ? <Link to={`/${event.href.split("/").pop()}`}>Read event update <b aria-hidden="true">→</b></Link>
+            : <ExternalLink href={event.href}>View event details <b aria-hidden="true">↗</b></ExternalLink>}
+        </div>
+      </article>)}
+    </div>
+  </section>;
+}
+
 function InstitutionalModulePage({ slug, title, description, section }) {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const moduleNav = institutionalModules[section] || institutionalModules.Campus;
@@ -1105,7 +1173,6 @@ function InstitutionalModulePage({ slug, title, description, section }) {
     <section className="page-hero about-page-hero">
       <div className="shell page-hero-layout">
         <div className="page-hero-copy">
-          <nav className="breadcrumbs" aria-label="Breadcrumb"><Link to="/">Home</Link><span aria-hidden="true">/</span><span>{section}</span><span aria-hidden="true">/</span><span aria-current="page">{title}</span></nav>
           <span>{section}</span><h1>{title}</h1><p>{description}</p>
         </div>
       </div>
@@ -1244,6 +1311,8 @@ function InstitutionalModulePage({ slug, title, description, section }) {
           {isCampus && !["library.php"].includes(slug) && <>
             <span className="about-content-kicker">{section}</span><h2>{title}</h2>
             <p>{description}</p>
+            {slug === "gallery.php" && <CampusGallery />}
+            {slug === "events.php" && <CampusEventsArchive />}
             {slug === "hostels.php" && <>
               <p>Narayana Medical Institutions provides separate hostels for boys and girls within the hospital campus. The hostels comprise well-ventilated, spacious rooms and dormitories with toilet facilities and a hygienic living environment.</p>
               <div className="about-feature-grid">
@@ -1324,7 +1393,6 @@ function GenericPage() {
     <section className={`page-hero${pageArtwork ? " has-artwork" : ""}`}>
       <div className="shell page-hero-layout">
         <div className="page-hero-copy">
-          <nav className="breadcrumbs" aria-label="Breadcrumb"><Link to="/">Home</Link><span aria-hidden="true">/</span><span>{section}</span><span aria-hidden="true">/</span><span aria-current="page">{title}</span></nav>
           <span>{section}</span><h1>{title}</h1><p>{description}</p>
         </div>
         {pageArtwork && <figure className="page-hero-artwork">
@@ -1343,10 +1411,17 @@ function Footer() {
   const mapFrameRef = useRef(null);
   const footerFrameRef = useRef(null);
   const [reducedMotion, setReducedMotion] = useState(() => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const [compact, setCompact] = useState(() => typeof window !== "undefined" && window.matchMedia("(max-width: 639px)").matches);
 
   useEffect(() => {
     const query = window.matchMedia("(prefers-reduced-motion: reduce)");
     const update = () => setReducedMotion(query.matches);
+    query.addEventListener?.("change", update);
+    return () => query.removeEventListener?.("change", update);
+  }, []);
+  useEffect(() => {
+    const query = window.matchMedia("(max-width: 639px)");
+    const update = () => setCompact(query.matches);
     query.addEventListener?.("change", update);
     return () => query.removeEventListener?.("change", update);
   }, []);
@@ -1398,64 +1473,76 @@ function Footer() {
             <div><h3>Narayana Dental College &amp; Hospital</h3><span>CHINTHAREDDYPALEM, NELLORE</span></div>
           </div>
 
-          <h4 className="footer-section-title">Contact Information</h4>
-          <div className="footer-contact-list">
-            <a className="footer-contact-row" href={mapsUrl} target="_blank" rel="noreferrer">
-              <span className="footer-contact-icon" aria-hidden="true">⌖</span>
-              <span>Narayana Dental College &amp; Hospital,<br/>Chinthareddypalem, Nellore, Andhra Pradesh – 524003, India.</span>
-            </a>
-            <a className="footer-contact-row" href="tel:+918612313841">
-              <span className="footer-contact-icon" aria-hidden="true">☎</span>
-              <span>(0861)-2313841</span>
-            </a>
-            <a className="footer-contact-row" href="mailto:ndcoffice@narayanadentalcollege.com">
-              <span className="footer-contact-icon" aria-hidden="true">✉</span>
-              <span>ndcoffice@narayanadentalcollege.com</span>
-            </a>
-            <div className="footer-contact-row">
-              <span className="footer-contact-icon" aria-hidden="true">◷</span>
-              <span>Office Hours : 9:00 AM – 5:00 PM</span>
-            </div>
-          </div>
+          <details className="footer-disclosure" open={!compact}>
+            <summary><h4 className="footer-section-title">Contact Information</h4></summary>
+            <div className="footer-disclosure-panel">
+              <div className="footer-contact-list">
+                <a className="footer-contact-row" href={mapsUrl} target="_blank" rel="noreferrer">
+                  <span className="footer-contact-icon" aria-hidden="true">⌖</span>
+                  <span>Narayana Dental College &amp; Hospital,<br/>Chinthareddypalem, Nellore, Andhra Pradesh – 524003, India.</span>
+                </a>
+                <a className="footer-contact-row" href="tel:+918612313841">
+                  <span className="footer-contact-icon" aria-hidden="true">☎</span>
+                  <span>(0861)-2313841</span>
+                </a>
+                <a className="footer-contact-row" href="mailto:ndcoffice@narayanadentalcollege.com">
+                  <span className="footer-contact-icon" aria-hidden="true">✉</span>
+                  <span>ndcoffice@narayanadentalcollege.com</span>
+                </a>
+                <div className="footer-contact-row">
+                  <span className="footer-contact-icon" aria-hidden="true">◷</span>
+                  <span>Office Hours : 9:00 AM – 5:00 PM</span>
+                </div>
+              </div>
 
-          <div className="footer-socials" aria-label="Social media">
-            <ExternalLink href="https://www.instagram.com/" aria-label="Instagram"><span>◎</span></ExternalLink>
-            <ExternalLink href="https://www.linkedin.com/" aria-label="LinkedIn"><span>in</span></ExternalLink>
-            <ExternalLink href="https://www.youtube.com/" aria-label="YouTube"><span>▶</span></ExternalLink>
-          </div>
+              <div className="footer-socials" aria-label="Social media">
+                <ExternalLink href="https://www.instagram.com/" aria-label="Instagram"><span>◎</span></ExternalLink>
+                <ExternalLink href="https://www.linkedin.com/" aria-label="LinkedIn"><span>in</span></ExternalLink>
+                <ExternalLink href="https://www.youtube.com/" aria-label="YouTube"><span>▶</span></ExternalLink>
+              </div>
+            </div>
+          </details>
         </div>
 
         <div className="premium-footer-location">
-          <h4 className="footer-section-title">Find Our Location</h4>
-          <div
-            ref={mapFrameRef}
-            className="footer-map-frame"
-            onPointerMove={handleMapMove}
-            onPointerLeave={resetMap}
-          >
-            <div className="footer-map-glow" aria-hidden="true" />
-            <iframe title="Narayana Dental College location" src="https://www.google.com/maps?q=Narayana%20Dental%20College%20Nellore&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
-            <div className="footer-map-pulse" aria-hidden="true" />
-            <ExternalLink href={mapsUrl} className="footer-map-top-action">Open in Maps <b>↗</b></ExternalLink>
-          </div>
-          <ExternalLink href={mapsUrl} className="footer-map-bottom-action"><span>◉</span> View on Google Maps <b>↗</b></ExternalLink>
+          <details className="footer-disclosure footer-map-disclosure" open={!compact}>
+            <summary><h4 className="footer-section-title">Find Our Location</h4></summary>
+            <div className="footer-disclosure-panel">
+              <div
+                ref={mapFrameRef}
+                className="footer-map-frame"
+                onPointerMove={handleMapMove}
+                onPointerLeave={resetMap}
+              >
+                <div className="footer-map-glow" aria-hidden="true" />
+                <iframe title="Narayana Dental College location" src="https://www.google.com/maps?q=Narayana%20Dental%20College%20Nellore&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+                <div className="footer-map-pulse" aria-hidden="true" />
+                <ExternalLink href={mapsUrl} className="footer-map-top-action">Open in Maps <b>↗</b></ExternalLink>
+              </div>
+              <ExternalLink href={mapsUrl} className="footer-map-bottom-action"><span>◉</span> View on Google Maps <b>↗</b></ExternalLink>
+            </div>
+          </details>
         </div>
 
         <div className="premium-footer-institutions">
-          <h4 className="footer-section-title">Other Institutions</h4>
-          <nav className="footer-institution-list" aria-label="Other Narayana institutions">
-            {institutions.map(([name, href]) => (
-              <ExternalLink
-                href={href}
-                className="footer-institution-row"
-                key={name}
-                onPointerMove={handleInstitutionMove}
-              >
-                <span className="footer-institution-chevron" aria-hidden="true">›</span>
-                <span>{name}</span>
-              </ExternalLink>
-            ))}
-          </nav>
+          <details className="footer-disclosure footer-institutions-disclosure" open={!compact}>
+            <summary><h4 className="footer-section-title">Other Institutions</h4></summary>
+            <div className="footer-disclosure-panel">
+              <nav className="footer-institution-list" aria-label="Other Narayana institutions">
+                {institutions.map(([name, href]) => (
+                  <ExternalLink
+                    href={href}
+                    className="footer-institution-row"
+                    key={name}
+                    onPointerMove={handleInstitutionMove}
+                  >
+                    <span className="footer-institution-chevron" aria-hidden="true">›</span>
+                    <span>{name}</span>
+                  </ExternalLink>
+                ))}
+              </nav>
+            </div>
+          </details>
         </div>
       </div>
 
@@ -1481,8 +1568,43 @@ function Footer() {
 }
 
 function ScrollTop(){const {pathname}=useLocation();useEffect(()=>{window.scrollTo(0,0)},[pathname]);return null}
+const interiorRouteGroups = {
+  about: aboutNav.map(([, route]) => route),
+  departments: departments.map(([, route]) => route),
+  academics: ["academic-cell.php","academic-ug.php","academic-pg.php","CDE.php","committee.php","library.php","syllabus.php","internship.php","exam-results.php","academic-calendar.php"],
+  admissions: ["admission-policy.php","studentsadmitted.php","undergraduate.php","postgraduate.php","fee-refund-policy.php","scholarships.php","prospectus.php"],
+  research: ["research-terminology.php","publications.php","bio-ethics-and-research-ethics.php","patents.php","top-researchers.php","icmr.php","ugsrs.php"],
+  campus: ["campus.php","hostels.php","student-center.php","events.php","gallery.php","alumni.php","announcements.php"],
+  quality: ["iqac.php","naac.php","aishe.php","aqar.php","institutional-distinctiveness.php","sss.php"]
+};
+function InnerPageRoute() {
+  const location = useLocation();
+  const pageRef = useRef(null);
+  const slug = location.pathname.replace(/^\//, "");
+  const moduleName = Object.entries(interiorRouteGroups).find(([, routes]) => routes.includes(slug))?.[0] || "support";
+
+  useEffect(() => {
+    const root = pageRef.current;
+    if (!root || window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return undefined;
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      });
+    }, { rootMargin: "0px 0px -44px 0px", threshold: 0.06 });
+    root.querySelectorAll(".page-hero-copy, .page-hero-artwork, .about-sidebar, .about-main-content > *, .main-content, .side-panel, .faq-item, .contact-details, .contact-form").forEach((target, index) => {
+      target.classList.add("interior-reveal");
+      target.style.setProperty("--interior-reveal-delay", `${Math.min(index % 5, 4) * 55}ms`);
+      observer.observe(target);
+    });
+    return () => observer.disconnect();
+  }, [location.pathname]);
+
+  return <div ref={pageRef} className={`inner-site inner-site--${moduleName}`} data-route={slug}><GenericPage/></div>;
+}
 function App() {
-  return <BrowserRouter><ScrollTop/><a className="skip-link" href="#main-content">Skip to main content</a><Header/><Routes><Route path="/" element={<Home/>}/><Route path="*" element={<GenericPage/>}/></Routes><Footer/></BrowserRouter>;
+  return <BrowserRouter><ScrollTop/><a className="skip-link" href="#main-content">Skip to main content</a><Header/><Routes><Route path="/" element={<Home/>}/><Route path="*" element={<InnerPageRoute/>}/></Routes><Footer/></BrowserRouter>;
 }
 
 createRoot(document.getElementById("root")).render(<App />);
