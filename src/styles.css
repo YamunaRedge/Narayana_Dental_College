@@ -2385,5 +2385,8 @@ html{
     .resources .resource-card:focus-visible .resource-card-arrow{transform:none}
 }
 .home-page>.section{
-  padding-block:56px;
+  padding-block:20px;
+}
+.home-page>.about-section{
+  padding-top:60px;
 }
