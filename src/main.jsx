@@ -67,13 +67,13 @@ const dentalArt = {
 const departments = [
   ["Oral Medicine and Radiology", "OMR.php", "OMR", dentalArt.diagnostics.src, dentalArt.diagnostics.alt, dentalArt.diagnostics.label],
   ["Oral & Maxillofacial Surgery", "OMS.php", "OMS", dentalArt.surgery.src, dentalArt.surgery.alt, dentalArt.surgery.label],
-  ["Prosthodontics and Crown & Bridge", "P.php", "P", dentalArt.implant.src, dentalArt.implant.alt, dentalArt.implant.label],
+  ["Prosthodontics and Crown & Bridge", "PCB.php", "P", dentalArt.implant.src, dentalArt.implant.alt, dentalArt.implant.label],
   ["Conservative Dentistry & Endodontics", "department-of-conservative-dentistry-and-endodonotisc.php", "ENDO", dentalArt.endodontics.src, dentalArt.endodontics.alt, dentalArt.endodontics.label],
-  ["Periodontology", "PHD.php", "PERIO", dentalArt.periodontics.src, dentalArt.periodontics.alt, dentalArt.periodontics.label],
+  ["Periodontology", "P.php", "PERIO", dentalArt.periodontics.src, dentalArt.periodontics.alt, dentalArt.periodontics.label],
   ["Orthodontics & Dentofacial Orthopaedics", "ODO.php", "ORTHO", dentalArt.orthodontics.src, dentalArt.orthodontics.alt, dentalArt.orthodontics.label],
   ["Pediatric Dentistry", "PPD.php", "PEDO", `${LOCAL_IMAGES}/dental1.png`, "Clinical dental care at Narayana Dental College & Hospital.", "Clinical learning"],
   ["Oral & Maxillofacial Pathology and Oral Microbiology", "OPM.php", "PATH", dentalArt.pathology.src, dentalArt.pathology.alt, dentalArt.pathology.label, "department-visual--anatomy"],
-  ["Public Health Dentistry", "PCB.php", "PHD", dentalArt.community.src, dentalArt.community.alt, dentalArt.community.label, "department-visual--arch"]
+  ["Public Health Dentistry", "PHD.php", "PHD", dentalArt.community.src, dentalArt.community.alt, dentalArt.community.label, "department-visual--arch"]
 ];
 const departmentFocuses = ["radiology", "jaw", "implant", "endo", "periodontal", "orthodontics", "pediatric", "pathology", "community"];
 const careTopics = [
@@ -89,13 +89,13 @@ const careTopics = [
 ];
 
 const navGroups = [
-  { title: "About Us", items: [["Profile","profile.php"],["Founder","founder.php"],["Principal","headoftheinstitution.php"],["Dean (Academics)","dean-academics.php"],["Sponsoring Body","sponsoring-body.php"],["Policies","policy-statements.php"],["Mandatory Disclosure","mandatory_disclosure.php"],["Annual Reports","annual-reports.php"],["Vision & Mission","/naac.php"]] },
-  { title: "Academics", items: [["UG Program Outcome","academic-ug.php"],["PG Program Outcome","academic-pg.php"],["E-Learning","CDE.php"],["Committee","committee.php"],["Academic Calendar","academic-calendar.php"],["UG Courses","undergraduate.php"],["PG Courses","postgraduate.php"]] },
+  { title: "About Us", items: [["Profile","profile.php"],["Founder","founder.php"],["Organogram","organogram.php"],["Policies","policy-statements.php"],["Mandatory Disclosure","mandatory_disclosure.php"],["Vision and Mission","vision-mission.php"],["Principal","headoftheinstitution.php"],["Dean (Academics)","dean-academics.php"],["Sponsoring Body","sponsoring-body.php"],["Affiliated University","affiliated-university.php"],["Institutional Development Plan","institutional-development-plan.php"],["Annual Reports","annual-reports.php"],["MoUs","mous.php"]] },
+  { title: "Academics", items: [["Academic Cell","academic-cell.php"],["UG Program Outcome","academic-ug.php"],["PG Program Outcome","academic-pg.php"],["E-Learning","CDE.php"],["Committee","committee.php"],["Library","library.php"],["Syllabus","syllabus.php"],["Internship","internship.php"],["Exam Results","exam-results.php"],["Academic Calendar 2027","academic-calendar.php"],["UG Courses","undergraduate.php"],["PG Courses","postgraduate.php"]] },
   { title: "Departments", items: departments.map(([name, route]) => [name, route]) },
   { title: "Hospital", items: [["Patient Care","college&hospital.php"],["Online Fee Payment","https://www.narayanagroup.co.in/onlinefeepay/"],["Contact Us","contactus.php"],["Feedback","feedback.php"],["FAQs","faq.php"]] },
-  { title: "Campus", items: [["Campus Life","campus.php"],["Events","events.php"],["Gallery","gallery.php"],["Student Centre","student-center.php"],["Alumni","alumni.php"],["Announcements","announcements.php"]] },
-  { title: "Admissions", items: [["Admission Policy","https://drntr.uhsap.in/index/Admission_counselling"],["UG Courses","undergraduate.php"],["PG Courses","postgraduate.php"],["Fee Refund Policy","fee-refund-policy.php"],["Scholarships","scholarships.php"]] },
-  { title: "Research", items: [["List of Projects","research-terminology.php"],["Publications","publications.php"],["Research Policy","bio-ethics-and-research-ethics.php"],["IQAC","iqac.php"],["AISHE","aishe.php"],["Patents","https://storage.googleapis.com/narayana-sites-assets/narayana-dental/pdf/PATENTS-ALL.pdf"],["NAAC","naac.php"],["NIRF","https://narayanadentalcollege.com/pdf/NIRF-Narayana.pdf"],["Grievances","antiragging.php"]] }
+  { title: "Campus", items: [["Campus Life","campus.php"],["Hostels","hostels.php"],["Library","library.php"],["Events","events.php"],["Gallery","gallery.php"],["Student Centre","student-center.php"],["Alumni","alumni.php"],["Announcements","announcements.php"]] },
+  { title: "Admissions", items: [["Admission Policy","https://drntr.uhsap.in/index/Admission_counselling"],["Year-wise Students Admitted","studentsadmitted.php"],["UG Courses","undergraduate.php"],["PG Courses","postgraduate.php"],["Fee Refund Policy","fee-refund-policy.php"],["Scholarships","scholarships.php"],["Prospectus","prospectus.php"]] },
+  { title: "Research", items: [["List of Projects","research-terminology.php"],["Publications","publications.php"],["Research Policy","bio-ethics-and-research-ethics.php"],["Certificates","https://storage.googleapis.com/narayana-sites-assets/narayana-dental/pdf/PATENTS-ALL.pdf"],["Top Researchers","https://narayanadentalcollege.irins.org/"],["ICMR","icmr.php"],["UGSRS","ugsrs.php"],["IQAC","iqac.php"],["AISHE","aishe.php"],["NAAC","naac.php"],["NIRF","https://narayanadentalcollege.com/pdf/NIRF-Narayana.pdf"],["Grievances","antiragging.php"]] }
 ];
 
 function ExternalLink({ href, children, className = "", ...props }) {
@@ -796,12 +796,33 @@ function Home() {
 const pageCopy = {
   "profile.php":["Institutional Profile","About Us","Profile of Narayana Dental College & Hospital"],
   "founder.php":["Founder","About Us","Founder of the Narayana Educational Institutions"],
+  "organogram.php":["Organogram","About Us","Institutional leadership and governance structure"],
+  "vision-mission.php":["Vision and Mission","About Us","Institutional vision and mission statements"],
   "headoftheinstitution.php":["Principal","Leadership","Principal of Narayana Dental College & Hospital"],
   "dean-academics.php":["Dean (Academics)","Leadership","Academic leadership and institutional programs"],
   "sponsoring-body.php":["Sponsoring Body","About Us","Institutional governance and sponsorship"],
+  "affiliated-university.php":["Affiliated University","About Us","University affiliation and statutory academic linkage"],
+  "institutional-development-plan.php":["Institutional Development Plan","About Us","Five-year institutional development plan"],
   "policy-statements.php":["Policies","Institutional Information","College policies and institutional statements"],
   "mandatory_disclosure.php":["Mandatory Disclosure","Institutional Information","Mandatory institutional disclosures"],
   "annual-reports.php":["Annual Reports","Institutional Information","Institutional annual reports"],
+  "mous.php":["MoUs","About Us","Memoranda of understanding and institutional collaborations"],
+  "academic-cell.php":["Academic Cell","Academics","Academic administration and institutional academic activities"],
+  "library.php":["Library","Academics","Library collection, services and learning resources"],
+  "syllabus.php":["Syllabus","Academics","Official academic syllabus resources"],
+  "internship.php":["Internship","Academics","Internship postings and clinical training schedule"],
+  "exam-results.php":["Exam Results","Academics","Official examination results and updates"],
+  "studentsadmitted.php":["Year-wise Students Admitted","Admissions","UG and PG student admission lists"],
+  "prospectus.php":["Prospectus","Admissions","Official college prospectus and admission information"],
+  "icmr.php":["ICMR","Research","Indian Council of Medical Research resources"],
+  "ugsrs.php":["UGSRS","Research","Undergraduate Student Research Scheme resources"],
+  "admission-policy.php":["Admission Policy","Admissions","Official admission counselling and policy resources"],
+  "patents.php":["Patents & Certificates","Research","Patents and institutional research certificates"],
+  "top-researchers.php":["Top Researchers","Research","Institutional researcher profiles and activity"],
+  "aqar.php":["AQAR","Quality","Annual Quality Assurance Reports"],
+  "institutional-distinctiveness.php":["Institutional Distinctiveness","Quality","Unique institutional practices and achievements"],
+  "sss.php":["Student Satisfaction Survey","Quality","Student feedback and satisfaction survey resources"],
+  "hostels.php":["Hostels","Campus Life","Residential facilities and hostel information"],
   "undergraduate.php":["Undergraduate Program","Admissions","BDS program and undergraduate admissions"],
   "postgraduate.php":["Postgraduate Programs","Admissions","MDS postgraduate programs"],
   "fee-refund-policy.php":["Fee Refund Policy","Admissions","Institutional fee refund information"],
@@ -846,14 +867,441 @@ const moduleArtwork = {
   "Institutional Quality": { src: `${LOCAL_IMAGES}/campus-hero.jpg`, alt: "Narayana Dental College campus building.", label: "Narayana campus" }
 };
 
+const aboutNav = [
+  ["Profile","profile.php"],
+  ["Founder","founder.php"],
+  ["Organogram","organogram.php"],
+  ["Policies","policy-statements.php"],
+  ["Mandatory Disclosure","mandatory_disclosure.php"],
+  ["Vision and Mission","vision-mission.php"],
+  ["Principal","headoftheinstitution.php"],
+  ["Dean (Academics)","dean-academics.php"],
+  ["Sponsoring Body","sponsoring-body.php"],
+  ["Affiliated University","affiliated-university.php"],
+  ["Institutional Development Plan","institutional-development-plan.php"],
+  ["Annual Reports","annual-reports.php"],
+  ["MoUs","mous.php"]
+];
+
+function AboutPage({ slug, title, description }) {
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const policyUrl = "https://webassets-gcp.narayanagroup.com/narayana-dental/pdf/aboutsus_policies.pdf";
+  const visionUrl = "https://webassets-gcp.narayanagroup.com/narayana-dental/pdf/Vision%20Mission.pdf";
+  const organogramUrl = "https://webassets-gcp.narayanagroup.com/narayana-dental/images/Institutional_Leadership_Governance_Structure.jpg";
+  const idpUrl = "https://storage.googleapis.com/narayana-sites-assets/narayana-dental/pdf/NDCH%205%20year%20rolling%20plan_Edited.pdf";
+  const annualUrl = "https://storage.googleapis.com/narayana-sites-assets/narayana-dental/pdf/Annual_Report_2025.pdf";
+
+  return <>
+    <section className="page-hero about-page-hero">
+      <div className="shell page-hero-layout">
+        <div className="page-hero-copy">
+          <nav className="breadcrumbs" aria-label="Breadcrumb"><Link to="/">Home</Link><span aria-hidden="true">/</span><span>About Us</span><span aria-hidden="true">/</span><span aria-current="page">{title}</span></nav>
+          <span>About Us</span><h1>{title}</h1><p>{description}</p>
+        </div>
+      </div>
+    </section>
+    <main className="section inner-page about-inner-page" id="main-content">
+      <div className="shell about-layout">
+        <aside className={`about-sidebar${mobileNavOpen ? " open" : ""}`}>
+          <button className="about-sidebar-toggle" type="button" aria-expanded={mobileNavOpen} onClick={() => setMobileNavOpen(value => !value)}>
+            <span>About Us Menu</span><b aria-hidden="true">{mobileNavOpen ? "−" : "+"}</b>
+          </button>
+          <nav className="about-sidebar-nav" aria-label="About Us navigation">
+            {aboutNav.map(([name, route]) => (
+              <Link className={route === slug ? "active" : ""} aria-current={route === slug ? "page" : undefined} to={`/${route}`} key={route} onClick={() => setMobileNavOpen(false)}>
+                <span>{name}</span><b aria-hidden="true">›</b>
+              </Link>
+            ))}
+          </nav>
+        </aside>
+        <article className="about-main-content">
+          {slug === "profile.php" && <>
+            <span className="about-content-kicker">Institutional Profile</span>
+            <h2>Building foundations for ethical, skilled dental professionals</h2>
+            <p>Narayana Dental College was established to bridge the gap between the ever-increasing demand for dental health care in rural and urban areas. Located in Nellore, the college and hospital combine modern infrastructure, well-equipped clinical departments and a spacious learning environment.</p>
+            <p>The college fulfils global standards of dental training and offers students an integrated educational experience that combines rigorous biomedical, behavioural and clinical sciences with extensive clinical practice.</p>
+            <p>Students are encouraged to pursue innovative research and cultivate ethics, human values and professional character. The courses are affiliated to Dr. NTR University of Health Sciences and recognised by the Dental Council of India.</p>
+            <div className="about-feature-grid">
+              <div><b>9</b><span>Dental specialties</span></div>
+              <div><b>2001</b><span>Established</span></div>
+              <div><b>DCI</b><span>Recognised</span></div>
+            </div>
+            <h3>Academic and clinical departments</h3>
+            <div className="about-department-list">
+              {["Oral Medicine and Radiology","Oral & Maxillofacial Surgery","Prosthodontics and Crown & Bridge","Conservative Dentistry & Endodontics","Periodontology","Orthodontics & Dentofacial Orthopedics","Pediatric Dentistry","Oral and Maxillofacial Pathology and Oral Microbiology","Public Health Dentistry"].map(name => <span key={name}>{name}</span>)}
+            </div>
+            <div className="about-highlight">
+              <h3>Our learning environment</h3>
+              <p>Spacious classrooms, a well-stocked library, denture workshop, laboratories, experienced faculty and community-based training provide students with practical exposure and a strong foundation in patient care.</p>
+            </div>
+          </>}
+
+          {slug === "founder.php" && <>
+            <div className="about-leadership-card">
+              <img src="https://webassets-gcp.narayanagroup.com/narayana-dental/images/resource/founder.jpg" alt="Dr. P. Narayana, Founder of Narayana Educational Institutions"/>
+              <div><span className="about-content-kicker">Founder, NDCH</span><h2>Dr. P. Narayana</h2><p>Dr. Ponguru Narayana earned his Bachelor’s degree in Mathematics and Statistics as a Gold Medalist from V.R. College, Nellore in 1977. He later completed M.Sc. Statistics from Sri Venkateswara University, Tirupati and earned a Ph.D. in Statistics.</p></div>
+            </div>
+            <h3>Institutional vision</h3>
+            <p>Driven by a commitment to quality education and holistic healthcare, Dr. Narayana expanded the Narayana Educational Society into professional health sciences. In 2001, he founded Narayana Dental College &amp; Hospital at Chinthareddypalem, Nellore, with a focus on clinical excellence, compassionate patient service and biomedical research.</p>
+          </>}
+
+          {slug === "headoftheinstitution.php" && <>
+            <div className="about-leadership-card">
+              <img src="https://webassets-gcp.narayanagroup.com/narayana-dental/images/resource/team-1.jpg" alt="Dr. B. Ajay Reginald, Principal of Narayana Dental College"/>
+              <div><span className="about-content-kicker">Principal &amp; Professor</span><h2>Dr. B. Ajay Reginald, M.D.S.</h2><p><b>Department:</b> Oral Pathology &amp; Microbiology</p><p><b>Mobile:</b> +91-7093556045</p></div>
+            </div>
+            <h3>Principal’s Message</h3>
+            <p>At Narayana Dental College &amp; Hospital, learning is continuous and progressive for students and staff alike. The institute uses a holistic approach to develop professional dental skills, discipline, communication, empathy and social responsibility.</p>
+            <p>Need-based care, evidence-based dentistry and research remain key areas of focus at undergraduate and postgraduate levels. The campus promotes an interactive, safe and friendly environment for every student.</p>
+          </>}
+
+          {slug === "dean-academics.php" && <>
+            <div className="about-leadership-card">
+              <img src="https://storage.googleapis.com/narayana-sites-assets/narayana-dental/images/dean-academic.png" alt="Dr. Siva Kumar Nuvvula, Dean Academics"/>
+              <div><span className="about-content-kicker">Dean (Academics)</span><h2>Dr. Siva Kumar Nuvvula, M.D.S.</h2><p>Dean (Academics) and Head of Pediatric and Preventive Dentistry</p></div>
+            </div>
+            <p>Dr. Nuvvula has served in academic leadership roles since 2005 and has been Dean (Academics) at Narayana Dental College and Hospital since 2017. He completed BDS at Government Dental College, Hyderabad and MDS at College of Dental Surgery, Manipal.</p>
+            <p>His research interests include dental anomalies, behavioural paediatric dentistry, early childhood caries, early-age orthodontics and special care dentistry. He has over 175 publications in reputed international and national journals and co-authored a paediatric dentistry textbook.</p>
+            <div className="about-contact-card"><b>Contact</b><span>Mobile: +91-9441624429</span><span>Narayana Dental College &amp; Hospital, Nellore – 524003, Andhra Pradesh</span></div>
+          </>}
+
+          {slug === "organogram.php" && <>
+            <span className="about-content-kicker">Governance Structure</span><h2>Institutional Leadership and Organogram</h2>
+            <div className="about-document-preview"><img src={organogramUrl} alt="Narayana Dental College institutional leadership and governance structure" loading="lazy"/><ExternalLink href={organogramUrl} className="btn outline">Open official organogram <b>↗</b></ExternalLink></div>
+          </>}
+
+          {slug === "policy-statements.php" && <>
+            <span className="about-content-kicker">Institutional Policy</span><h2>Policies and Institutional Statements</h2>
+            <p>View the official institutional policy statement published by Narayana Dental College &amp; Hospital.</p>
+            <div className="about-document-preview"><iframe title="Narayana Dental College policy statement" src={policyUrl}/><ExternalLink href={policyUrl} className="btn primary">Open policy PDF <b>↗</b></ExternalLink></div>
+          </>}
+
+          {slug === "vision-mission.php" && <>
+            <span className="about-content-kicker">Institutional Purpose</span><h2>Vision and Mission</h2>
+            <p>Our institutional vision and mission guide academic excellence, professional practice, patient care and community service.</p>
+            <div className="about-document-preview"><iframe title="Narayana Dental College vision and mission" src={visionUrl}/><ExternalLink href={visionUrl} className="btn primary">Open official vision and mission <b>↗</b></ExternalLink></div>
+          </>}
+
+          {slug === "sponsoring-body.php" && <>
+            <span className="about-content-kicker">Governance</span><h2>Narayana Educational Society</h2>
+            <p>Narayana Dental College and Hospital is managed by Narayana Educational Society.</p>
+            <h3>Aims and Objectives of the Society</h3>
+            <p>The Society aims to meet student needs by establishing academic, technical, medical, dental, engineering, paramedical, health sciences, nursing and professional training institutions. It promotes goodwill, cooperation and friendship while pursuing educational and social objectives through a no-profit approach.</p>
+          </>}
+
+          {slug === "affiliated-university.php" && <>
+            <span className="about-content-kicker">University Affiliation</span><h2>Dr. NTR University of Health Sciences</h2>
+            <p>Narayana Dental College’s BDS and MDS courses are affiliated to Dr. NTR University of Health Sciences, Vijayawada.</p>
+            <div className="about-link-card"><b>Official university portal</b><ExternalLink href="https://drntr.uhsap.in/index/" className="btn outline">Visit university website <b>↗</b></ExternalLink></div>
+          </>}
+
+          {slug === "institutional-development-plan.php" && <>
+            <span className="about-content-kicker">Institutional Planning</span><h2>Five-Year Rolling Development Plan</h2>
+            <p>Access the official institutional development plan published by Narayana Dental College &amp; Hospital.</p>
+            <div className="about-document-preview"><iframe title="Institutional Development Plan" src={idpUrl}/><ExternalLink href={idpUrl} className="btn primary">Download development plan <b>↓</b></ExternalLink></div>
+          </>}
+
+          {slug === "annual-reports.php" && <>
+            <span className="about-content-kicker">Institutional Report</span><h2>Annual Report 2025</h2>
+            <p>View the official annual report for institutional activities and achievements.</p>
+            <div className="about-document-preview"><iframe title="Annual Report 2025" src={annualUrl}/><ExternalLink href={annualUrl} className="btn primary">Open Annual Report 2025 <b>↗</b></ExternalLink></div>
+          </>}
+
+          {slug === "mous.php" && <>
+            <span className="about-content-kicker">Collaborations</span><h2>Memoranda of Understanding</h2>
+            <p>Institutional memoranda and collaboration information are published on the official Narayana Dental College website.</p>
+            <div className="about-link-card"><b>Official MoUs page</b><ExternalLink href={`${BASE}/mous.php`} className="btn primary">Open official MoUs <b>↗</b></ExternalLink></div>
+          </>}
+
+          {slug === "mandatory_disclosure.php" && <>
+            <span className="about-content-kicker">Statutory Information</span><h2>Mandatory Disclosure</h2>
+            <p>Official affiliation, recognition and institutional disclosure documents are maintained on the college website.</p>
+            <div className="about-document-links">
+              {[
+                ["MDS & BDS Affiliation 2026–27","https://webassets-gcp.narayanagroup.com/narayana-dental/pdf/BDS%20&%20MDS-Affiliation-2026-27.pdf"],
+                ["Essentiality Certificates","https://webassets-gcp.narayanagroup.com/narayana-dental/pdf/Essentiality%20Certificates.pdf"],
+                ["Government of India Permissions","https://webassets-gcp.narayanagroup.com/narayana-dental/pdf/Approval-recognition.pdf"],
+                ["College Recognition","https://webassets-gcp.narayanagroup.com/narayana-dental/pdf/College.%20Recognition.pdf"],
+                ["AERB Certificates","https://webassets-gcp.narayanagroup.com/narayana-dental/pdf/AERB%20CERTIFICATES.pdf"],
+                ["Department-wise Patient Statistics","https://webassets-gcp.narayanagroup.com/narayana-dental/pdf/Annex-1-DEPT-WISE-NO-OF-PATIENTS.pdf"]
+              ].map(([name, url]) => <ExternalLink href={url} key={name}><span>{name}</span><b>View PDF ↗</b></ExternalLink>)}
+            </div>
+          </>}
+        </article>
+      </div>
+    </main>
+  </>;
+}
+
+const institutionalModules = {
+  Academics: [
+    ["Academic Cell","academic-cell.php"],
+    ["UG Program Outcome","academic-ug.php"],
+    ["PG Program Outcome","academic-pg.php"],
+    ["E-Learning","CDE.php"],
+    ["Committee","committee.php"],
+    ["Library","library.php"],
+    ["Syllabus","syllabus.php"],
+    ["Internship","internship.php"],
+    ["Exam Results","exam-results.php"],
+    ["Academic Calendar","academic-calendar.php"]
+  ],
+  Admissions: [
+    ["Admission Policy","admission-policy.php"],
+    ["Year-wise Students Admitted","studentsadmitted.php"],
+    ["UG Courses","undergraduate.php"],
+    ["PG Courses","postgraduate.php"],
+    ["Fee Refund Policy","fee-refund-policy.php"],
+    ["Scholarships","scholarships.php"],
+    ["Prospectus","prospectus.php"]
+  ],
+  Campus: [
+    ["Campus Life","campus.php"],
+    ["Hostels","hostels.php"],
+    ["Library","library.php"],
+    ["Student Centre","student-center.php"],
+    ["Events","events.php"],
+    ["Gallery","gallery.php"],
+    ["Alumni","alumni.php"]
+  ],
+  Research: [
+    ["List of Projects","research-terminology.php"],
+    ["Publications","publications.php"],
+    ["Research Policy","bio-ethics-and-research-ethics.php"],
+    ["Patents & Certificates","patents.php"],
+    ["Top Researchers","top-researchers.php"],
+    ["ICMR","icmr.php"],
+    ["UGSRS","ugsrs.php"],
+    ["IQAC","iqac.php"]
+  ],
+  Quality: [
+    ["IQAC","iqac.php"],
+    ["NAAC","naac.php"],
+    ["AISHE","aishe.php"],
+    ["AQAR","aqar.php"],
+    ["Academic Calendar","academic-calendar.php"],
+    ["Institutional Distinctiveness","institutional-distinctiveness.php"],
+    ["Policy Statements","policy-statements.php"],
+    ["Student Satisfaction Survey","sss.php"]
+  ]
+};
+
+function InstitutionalModulePage({ slug, title, description, section }) {
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const moduleNav = institutionalModules[section] || institutionalModules.Campus;
+  const academicCellUrl = "https://webassets-gcp.narayanagroup.com/narayana-dental/images/Academic%20Cell%20infographics.jpeg";
+  const libraryUrl = "https://webassets-gcp.narayanagroup.com/narayana-dental/pdf/Narayana_Dental_College_Library_Collection_and_Services.pdf";
+  const internshipUrl = "https://webassets-gcp.narayanagroup.com/narayana-dental/pdf/Interns%20Posting-Nov%202026.pdf";
+  const calendarUrl = "https://webassets-gcp.narayanagroup.com/narayana-dental/pdf/academic%20calendar%202027.pdf";
+  const admissionPolicyUrl = "https://drntr.uhsap.in/index/Admission_counselling";
+  const prospectusUrl = `${BASE}/prospectus.php`;
+  const isAcademic = section === "Academics";
+  const isAdmission = section === "Admissions";
+  const isResearch = section === "Research";
+  const isQuality = section === "Quality";
+  const isCampus = section === "Campus";
+
+  return <>
+    <section className="page-hero about-page-hero">
+      <div className="shell page-hero-layout">
+        <div className="page-hero-copy">
+          <nav className="breadcrumbs" aria-label="Breadcrumb"><Link to="/">Home</Link><span aria-hidden="true">/</span><span>{section}</span><span aria-hidden="true">/</span><span aria-current="page">{title}</span></nav>
+          <span>{section}</span><h1>{title}</h1><p>{description}</p>
+        </div>
+      </div>
+    </section>
+    <main className="section inner-page about-inner-page" id="main-content">
+      <div className="shell about-layout">
+        <aside className={`about-sidebar${mobileNavOpen ? " open" : ""}`}>
+          <button className="about-sidebar-toggle" type="button" aria-expanded={mobileNavOpen} onClick={() => setMobileNavOpen(value => !value)}>
+            <span>{section} Menu</span><b aria-hidden="true">{mobileNavOpen ? "−" : "+"}</b>
+          </button>
+          <nav className="about-sidebar-nav" aria-label={`${section} navigation`}>
+            {moduleNav.map(([name, route]) => (
+              <Link className={route === slug ? "active" : ""} aria-current={route === slug ? "page" : undefined} to={`/${route}`} key={route} onClick={() => setMobileNavOpen(false)}>
+                <span>{name}</span><b aria-hidden="true">›</b>
+              </Link>
+            ))}
+          </nav>
+        </aside>
+        <article className="about-main-content">
+          {slug === "academic-cell.php" && <>
+            <span className="about-content-kicker">Academic Administration</span><h2>Academic Cell</h2>
+            <div className="about-document-preview"><img src={academicCellUrl} alt="Narayana Dental College Academic Cell structure" loading="lazy"/><ExternalLink href={academicCellUrl} className="btn outline">Open Academic Cell graphic <b>↗</b></ExternalLink></div>
+          </>}
+          {slug === "library.php" && <>
+            <span className="about-content-kicker">Academic Resources</span><h2>Central Library</h2>
+            <p>The Narayana Dental College library was established in 2001 at Chinthareddypalem, Nellore. It serves undergraduate and postgraduate students across all dental specialties and is housed across three floors with approximately 1,400 sq. metres of space and seating for about 300 users.</p>
+            <div className="about-feature-grid">
+              <div><b>5,657</b><span>UG &amp; PG books</span></div>
+              <div><b>63</b><span>Current periodicals</span></div>
+              <div><b>300</b><span>Seating capacity</span></div>
+            </div>
+            <h3>Collections and services</h3>
+            <div className="about-department-list">
+              {[["National journals","15"],["International journals","48"],["Back volumes","544"],["NTRMEDNET","Online journals"],["DELNET","Resource sharing"],["Theses","171"],["CDs","258"],["Computers","50"]].map(([name, value]) => <span key={name}><b>{value}</b> · {name}</span>)}
+            </div>
+            <h3>Library vision</h3>
+            <p>Providing high-quality services that meet and exceed the expectations of a diverse user community, while selecting, acquiring, organizing, preserving and providing access to library materials and resources.</p>
+            <h3>Library mission</h3>
+            <p>Providing a student-centred learning environment that delivers information services when and where users require them and promoting reflective and critical thinking through information literacy.</p>
+            <div className="about-document-preview"><iframe title="Narayana Dental College library services" src={libraryUrl}/><ExternalLink href={libraryUrl} className="btn primary">Open library PDF <b>↗</b></ExternalLink></div>
+          </>}
+          {slug === "internship.php" && <>
+            <span className="about-content-kicker">Clinical Training</span><h2>Internship</h2>
+            <p>View the official internship posting schedule and clinical training allocations.</p>
+            <div className="about-document-preview"><iframe title="Internship posting schedule" src={internshipUrl}/><ExternalLink href={internshipUrl} className="btn primary">Open internship posting <b>↗</b></ExternalLink></div>
+          </>}
+          {slug === "academic-calendar.php" && <>
+            <span className="about-content-kicker">Academic Schedule</span><h2>Academic Calendar 2027</h2>
+            <div className="about-document-preview"><iframe title="Academic Calendar 2027" src={calendarUrl}/><ExternalLink href={calendarUrl} className="btn primary">Open academic calendar <b>↗</b></ExternalLink></div>
+          </>}
+          {slug === "syllabus.php" && <>
+            <span className="about-content-kicker">Curriculum</span><h2>Syllabus</h2>
+            <p>Official syllabus resources are maintained by the institution and Dr. NTR University of Health Sciences.</p>
+            <div className="about-link-card"><b>Official syllabus page</b><ExternalLink href={`${BASE}/syllabus.php`} className="btn primary">Open official page <b>↗</b></ExternalLink></div>
+          </>}
+          {slug === "exam-results.php" && <>
+            <span className="about-content-kicker">Examinations</span><h2>Exam Results</h2>
+            <p>University examination schedules and results are published through the official institutional and university portals.</p>
+            <div className="about-link-card"><b>Official exam results</b><ExternalLink href={`${BASE}/exam-results.php`} className="btn primary">Open official page <b>↗</b></ExternalLink></div>
+          </>}
+          {slug === "academic-ug.php" && <>
+            <span className="about-content-kicker">Teaching Schedules</span><h2>UG Academic Resources</h2>
+            <p>Official undergraduate teaching schedules published by the college.</p>
+            <div className="about-document-links">
+              {[["II BDS — April 2022","https://webassets-gcp.narayanagroup.com/narayana-dental/pdf/teaching/II%20BDS-APRIL,2022.pdf"],["III BDS — April 2022","https://webassets-gcp.narayanagroup.com/narayana-dental/pdf/teaching/III%20BDS%20-%20APRIL.pdf"],["IV BDS — April 2022","https://webassets-gcp.narayanagroup.com/narayana-dental/pdf/teaching/IV%20BDS%20APRIL,2022.pdf"]].map(([name,url]) => <ExternalLink href={url} key={name}><span>{name}</span><b>Open PDF ↗</b></ExternalLink>)}
+            </div>
+          </>}
+          {slug === "academic-pg.php" && <>
+            <span className="about-content-kicker">PG Academic Resources</span><h2>PG Exam Notifications</h2>
+            <p>Official postgraduate examination notifications published by the college.</p>
+            <div className="about-link-card"><b>UHS MDS Exam Notification — July 2021</b><ExternalLink href="https://webassets-gcp.narayanagroup.com/narayana-dental/pdf/UHS-MDS-EXAM-NOTIFICATION-JUL-2021.pdf" className="btn primary">Open PDF <b>↗</b></ExternalLink></div>
+          </>}
+          {slug === "studentsadmitted.php" && <>
+            <span className="about-content-kicker">Admission Records</span><h2>Year-wise Students Admitted</h2>
+            <p>Official year-wise UG and PG admission lists are available on the college website.</p>
+            <div className="about-document-links">
+              {[["UG Admissions 2026–27","https://webassets-gcp.narayanagroup.com/narayana-dental/pdf/UG/UG-2026-27.pdf"],["PG Admissions 2026–27","https://webassets-gcp.narayanagroup.com/narayana-dental/pdf/MDS-%202026-27.pdf"],["UG Admissions 2025–26","https://webassets-gcp.narayanagroup.com/narayana-dental/pdf/UG/UG-2025-2026.pdf"],["PG Admissions 2025–26","https://webassets-gcp.narayanagroup.com/narayana-dental/pdf/PG/PG-2025-2026.pdf"]].map(([name, url]) => <ExternalLink href={url} key={name}><span>{name}</span><b>View PDF ↗</b></ExternalLink>)}
+            </div>
+          </>}
+          {slug === "admission-policy.php" && <>
+            <span className="about-content-kicker">Admission Guidance</span><h2>Admission Policy</h2>
+            <p>Admission counselling and seat allotment are conducted through the official Dr. NTR University of Health Sciences portal.</p>
+            <div className="about-link-card"><b>Dr. NTR UHS Admissions</b><ExternalLink href={admissionPolicyUrl} className="btn primary">Open admission portal <b>↗</b></ExternalLink></div>
+          </>}
+          {slug === "prospectus.php" && <>
+            <span className="about-content-kicker">Admissions</span><h2>Prospectus</h2>
+            <p>Access the official college prospectus and current admission information.</p>
+            <div className="about-link-card"><b>Official prospectus page</b><ExternalLink href={prospectusUrl} className="btn primary">Open prospectus <b>↗</b></ExternalLink></div>
+          </>}
+          {slug === "undergraduate.php" && <>
+            <span className="about-content-kicker">UG Program</span><h2>BDS</h2>
+            <div className="about-feature-grid">
+              <div><b>4 + 1</b><span>Years including internship</span></div>
+              <div><b>100</b><span>Annual intake</span></div>
+              <div><b>Bi.P.C</b><span>Intermediate eligibility</span></div>
+            </div>
+            <p>Eligibility requires passing Intermediate (Bi.P.C.) and qualifying the common entrance test as per Dental Council of India norms. The campus provides a strong academic and clinical learning environment with access to medical, hospital, library, sports, hostel and cafeteria facilities.</p>
+            <h3>Intended learning outcomes</h3>
+            <div className="about-department-list">
+              {["Recognize scientific principles for high-standard oral healthcare","Integrate basic, biomedical, technical and clinical sciences","Apply knowledge to common clinical situations","Interpret clinical, radiographic and laboratory findings","Communicate treatment options with patients","Follow dental professional rules and regulations","Practice evidence-based dentistry","Develop lifelong learning and dental research interest"].map(item => <span key={item}>{item}</span>)}
+            </div>
+          </>}
+          {slug === "postgraduate.php" && <>
+            <span className="about-content-kicker">PG Programs</span><h2>MDS Specialties</h2>
+            <p>Each MDS program is a three-year course for BDS-qualified candidates. Intake details published by the college are listed below.</p>
+            <div className="about-document-links">
+              {[["Oral Medicine & Radiology","6"],["Oral & Maxillofacial Surgery","5"],["Prosthodontics and Crown & Bridge","6"],["Conservative Dentistry & Endodontics","5"],["Pediatric Dentistry","5"],["Periodontology","5"],["Orthodontics & Dentofacial Orthopedics","5"],["Oral & Maxillofacial Pathology and Oral Microbiology","3"],["Public Health Dentistry","3"]].map(([name, seats]) => <div className="about-document-link-row" key={name}><span>{name}</span><b>{seats} seats</b></div>)}
+            </div>
+            <h3>Intended learning outcomes</h3>
+            <div className="about-department-list">
+              {["Apply basic sciences to specialty practice","Diagnose patients and interpret essential investigations","Practice evidence-based dentistry","Undertake ethical audit and research","Develop specialty clinical competence","Communicate treatment options and respect patient rights","Work collaboratively and lead professional teams","Apply ethical principles and human values"].map(item => <span key={item}>{item}</span>)}
+            </div>
+          </>}
+          {isAcademic && !["academic-cell.php","library.php","internship.php","academic-calendar.php","syllabus.php","exam-results.php","academic-ug.php","academic-pg.php"].includes(slug) && <>
+            <span className="about-content-kicker">Academics</span><h2>{title}</h2>
+            <p>{description}</p>
+            <div className="about-link-card"><b>Official institutional resource</b><ExternalLink href={`${BASE}/${slug}`} className="btn primary">Open official page <b>↗</b></ExternalLink></div>
+          </>}
+          {isAdmission && !["admission-policy.php","studentsadmitted.php","prospectus.php","undergraduate.php","postgraduate.php"].includes(slug) && <>
+            <span className="about-content-kicker">Admissions</span><h2>{title}</h2>
+            <p>{description}</p>
+            <div className="about-link-card"><b>Official admission resource</b><ExternalLink href={`${BASE}/${slug}`} className="btn primary">Open official page <b>↗</b></ExternalLink></div>
+          </>}
+          {isResearch && <>
+            <span className="about-content-kicker">Research</span><h2>{title}</h2>
+            <p>{description}</p>
+            {slug === "research-terminology.php" && <div className="about-document-preview"><iframe title="List of research projects" src="https://webassets-gcp.narayanagroup.com/narayana-dental/pdf/List_of_Projects.pdf"/><ExternalLink href="https://webassets-gcp.narayanagroup.com/narayana-dental/pdf/List_of_Projects.pdf" className="btn primary">Open projects PDF <b>↗</b></ExternalLink></div>}
+            {slug === "bio-ethics-and-research-ethics.php" && <div className="about-document-preview"><iframe title="Research policy" src="https://webassets-gcp.narayanagroup.com/narayana-dental/pdf/NDCH%20Research%20policy.pdf"/><ExternalLink href="https://webassets-gcp.narayanagroup.com/narayana-dental/pdf/NDCH%20Research%20policy.pdf" className="btn primary">Open research policy <b>↗</b></ExternalLink></div>}
+            {["patents.php","icmr.php","ugsrs.php","top-researchers.php"].includes(slug) && <div className="about-link-card"><b>Official research resource</b><ExternalLink href={slug === "top-researchers.php" ? "https://narayanadentalcollege.irins.org/" : slug === "icmr.php" ? "https://storage.googleapis.com/narayana-sites-assets/narayana-dental/pdf/ICMR.pdf" : slug === "ugsrs.php" ? "https://storage.googleapis.com/narayana-sites-assets/narayana-dental/pdf/DR%20NTR%20UHS%20-UGSRS%20SELECTED%20STUDENTS%20FROM%202021-2026.pdf" : "https://storage.googleapis.com/narayana-sites-assets/narayana-dental/pdf/PATENTS-ALL.pdf"} className="btn primary">Open official resource <b>↗</b></ExternalLink></div>}
+          </>}
+          {isQuality && <>
+            <span className="about-content-kicker">IQAC and Quality Assurance</span><h2>{title}</h2>
+            <p>{description}</p>
+            <div className="about-link-card"><b>Official quality assurance resource</b><ExternalLink href={slug === "iqac.php" ? `${BASE}/iqac.php` : `${BASE}/${slug}`} className="btn primary">Open official page <b>↗</b></ExternalLink></div>
+          </>}
+          {isCampus && !["library.php"].includes(slug) && <>
+            <span className="about-content-kicker">{section}</span><h2>{title}</h2>
+            <p>{description}</p>
+            {slug === "hostels.php" && <>
+              <p>Narayana Medical Institutions provides separate hostels for boys and girls within the hospital campus. The hostels comprise well-ventilated, spacious rooms and dormitories with toilet facilities and a hygienic living environment.</p>
+              <div className="about-feature-grid">
+                <div><b>Separate</b><span>Boys’ and girls’ hostels</span></div>
+                <div><b>Gymnasium</b><span>Fitness and recreation</span></div>
+                <div><b>Dining</b><span>Quality kitchen and mess facilities</span></div>
+              </div>
+              <p>Reading halls, recreation facilities and quality dining support a comfortable residential experience.</p>
+            </>}
+            {slug === "campus.php" && <>
+              <h3>Narayana Dental College Campus</h3>
+              <p>The lush green campus includes Narayana Medical College and a general hospital for dental students, two nursing institutions, physiotherapy and paramedical facilities. The campus has library, sports and games facilities, staff residences and hostel accommodation for boys and girls.</p>
+              <h3>Campus facilities</h3>
+              <div className="about-department-list">
+                {["Medical college and general hospital","Library and digital resources","Sports and games","Boys’ and girls’ hostels","Staff quarters","Central cafeteria","Nursing and allied health facilities"].map(name => <span key={name}>{name}</span>)}
+              </div>
+              <h3>Nellore</h3>
+              <p>Nellore is in south-east Andhra Pradesh, about 165 km north of Chennai, 240 km south of Vijayawada and 120 km east of Tirupati. It is connected by road and rail to major cities and is served by Tirupati domestic airport and Chennai international airport.</p>
+            </>}
+            {slug === "student-center.php" && <p>Student-centre resources provide access to institutional support, student information and campus services.</p>}
+            <div className="about-link-card"><b>Official institutional resource</b><ExternalLink href={`${BASE}/${slug}`} className="btn primary">Open official page <b>↗</b></ExternalLink></div>
+          </>}
+        </article>
+      </div>
+    </main>
+  </>;
+}
+
+const departmentOfficialOverview = {
+  "OMR.php": "The Department of Oral Medicine and Radiology provides diagnosis and medical management of oral and maxillofacial diseases, radiographic interpretation and screening for oral cancer.",
+  "OMS.php": "The Department of Oral and Maxillofacial Surgery provides comprehensive care for dentoalveolar conditions, facial trauma, jaw cysts and tumors, odontogenic infections and reconstructive surgery.",
+  "P.php": "The Department of Periodontics provides non-surgical and surgical periodontal care, regenerative and mucogingival procedures, periodontal implant care and aesthetic periodontal treatment.",
+  "PHD.php": "The Department of Public Health Dentistry provides preventive, promotive and accessible oral healthcare through satellite clinics, mobile dental services, community camps and school programmes.",
+  "PCB.php": "The Department of Prosthodontics and Crown & Bridge provides fixed and removable prosthodontic rehabilitation, implant prosthetics and maxillofacial prosthetics.",
+  "ODO.php": "The Department of Orthodontics provides individualized orthodontic diagnosis and treatment for children, adolescents and adults.",
+  "PPD.php": "The Department of Pediatric and Preventive Dentistry provides child-friendly preventive and restorative care and special healthcare-needs dentistry.",
+  "OPM.php": "Established in 2006, the Department of Oral and Maxillofacial Pathology and Oral Microbiology provides histopathological and cytological diagnostics and postgraduate training.",
+  "department-of-conservative-dentistry-and-endodonotisc.php": "Conservative Dentistry and Endodontics provides restorative and endodontic academic and clinical activities."
+};
+
 function GenericPage() {
   const location = useLocation();
   const slug = location.pathname.replace(/^\//,"");
+  const moduleSections = {
+    Academics: ["academic-cell.php","academic-ug.php","academic-pg.php","CDE.php","committee.php","library.php","syllabus.php","internship.php","exam-results.php","academic-calendar.php"],
+    Admissions: ["admission-policy.php","studentsadmitted.php","undergraduate.php","postgraduate.php","fee-refund-policy.php","scholarships.php","prospectus.php","mds-admissions-2020-21.php","admission14-15.php","admission15-16.php","admission16-17.php","admission17-18.php"],
+    Campus: ["campus.php","hostels.php","library.php","student-center.php","events.php","gallery.php","alumni.php","announcements.php"],
+    Research: ["research-terminology.php","publications.php","bio-ethics-and-research-ethics.php","patents.php","top-researchers.php","icmr.php","ugsrs.php"],
+    Quality: ["iqac.php","naac.php","aishe.php","aqar.php","institutional-distinctiveness.php","sss.php"]
+  };
+  const institutionalSection = Object.entries(moduleSections).find(([, routes]) => routes.includes(slug))?.[0];
   const dept = departments.find(([,route])=>route===slug);
   const known = pageCopy[slug];
   const title = dept?.[0] || known?.[0] || slug.replace(/[-.]/g," ").replace(/php/g,"").trim();
   const section = dept ? "Department" : known?.[1] || "Institution";
-  const description = dept ? `Clinical, academic and community information for the Department of ${dept[0]}.` : known?.[2] || "Official information and institutional resources.";
+  const description = dept
+    ? (departmentOfficialOverview[slug] || `Clinical, academic and community information for the Department of ${dept[0]}.`)
+    : known?.[2] || "Official information and institutional resources.";
   const pageArtwork = dept
     ? { src: dept[3], alt: dept[4], label: dept[5] }
     : slug === "SPORTS-MEET-2025.php"
@@ -862,6 +1310,9 @@ function GenericPage() {
   const liveUrl = `${BASE}/${slug}`;
   const isFaq = slug === "faq.php";
   const isContact = slug === "contactus.php";
+  const isAboutPage = aboutNav.some(([, route]) => route === slug);
+  if (isAboutPage) return <AboutPage slug={slug} title={title} description={description}/>;
+  if (institutionalSection) return <InstitutionalModulePage slug={slug} title={title} description={description} section={institutionalSection}/>;
   const deptIndex = departments.findIndex(([,route])=>route===slug);
   const faqs = [
     ["How can I reach the college?","Use the contact details in the Contact Us section or call the college office."],
