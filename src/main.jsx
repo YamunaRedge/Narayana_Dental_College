@@ -354,8 +354,27 @@ function DepartmentShowcase() {
 function Header() {
   const [open, setOpen] = useState(false);
   const [drawer, setDrawer] = useState(false);
+  const headerRef = useRef(null);
   const location = useLocation();
   useEffect(() => { setOpen(false); setDrawer(false); }, [location.pathname]);
+  useEffect(() => {
+    const header = headerRef.current;
+    if (!header) return undefined;
+    let frame = 0;
+    const updateScrollState = () => {
+      frame = 0;
+      header.classList.toggle("is-scrolled", window.scrollY > 8);
+    };
+    const handleScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(updateScrollState);
+    };
+    updateScrollState();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, []);
   useEffect(() => {
     if (!drawer) return;
     const previousOverflow = document.body.style.overflow;
@@ -374,7 +393,7 @@ function Header() {
   }, []);
   return (
     <>
-    <header className={`site-header${location.pathname === "/" ? "" : " interior-header"}`}>
+    <header ref={headerRef} className={`site-header${location.pathname === "/" ? "" : " interior-header"}`}>
       <div className="topbar">
         <div className="shell topbar-inner">
           <span>Nellore, Andhra Pradesh</span>
@@ -389,8 +408,8 @@ function Header() {
           <NavLink className="home-nav-link" to="/" end>Home</NavLink>
           {navGroups.map(group => (
             <div className="nav-item" key={group.title}>
-              <button onClick={() => setOpen(open === group.title ? false : group.title)} aria-expanded={open === group.title}>{group.title}<span>⌄</span></button>
-              {open === group.title && <div className="mega-menu"><div className="mega-title">{group.title}</div><div>{group.items.map(([name, href]) => href.startsWith("http") ? <ExternalLink href={href} key={name}>{name}<i>↗</i></ExternalLink> : href.startsWith("/") ? <ExternalLink href={`${BASE}${href}`} key={name}>{name}<i>↗</i></ExternalLink> : <Link to={`/${href}`} key={name}>{name}<i>›</i></Link>)}</div></div>}
+              <button onClick={() => setOpen(open === group.title ? false : group.title)} aria-expanded={open === group.title} aria-haspopup="true" aria-controls={`nav-menu-${group.title.toLowerCase().replace(/\s+/g, "-")}`}>{group.title}<span>⌄</span></button>
+              {open === group.title && <div className="mega-menu" id={`nav-menu-${group.title.toLowerCase().replace(/\s+/g, "-")}`}><div className="mega-title">{group.title}</div><div>{group.items.map(([name, href]) => href.startsWith("http") ? <ExternalLink href={href} key={name}>{name}<i>↗</i></ExternalLink> : href.startsWith("/") ? <ExternalLink href={`${BASE}${href}`} key={name}>{name}<i>↗</i></ExternalLink> : <Link to={`/${href}`} key={name}>{name}<i>›</i></Link>)}</div></div>}
             </div>
           ))}
           {/* <Link to="/contactus.php">Contact</Link> */}
