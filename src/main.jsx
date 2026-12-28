@@ -510,7 +510,6 @@ function Hero() {
           <h1>Dental education,<br/><em>care with purpose.</em></h1>
           <p>Narayana Dental College & Hospital, Nellore — a premier institution committed to excellence in dental education, advanced treatment and compassionate care since 2001.</p>
           <div className="hero-actions"><Link className="btn primary" to="/profile.php">Explore College <b>→</b></Link><Link className="btn outline" to="/OMR.php">Departments <b>→</b></Link><Link className="hero-admissions" to="/undergraduate.php">Admissions <b>↗</b></Link></div>
-          <button className="hero-tour-link" onClick={()=>setAnatomyOpen(true)}>Explore the interactive dental anatomy <span>↗</span></button>
         </div>
         <div
           ref={heroVisualRef}
