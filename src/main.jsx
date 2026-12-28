@@ -386,7 +386,7 @@ function Header() {
           <img src={`${LOCAL_IMAGES}/narayana-logo.jpg`} alt="" />
         </Link>
         <nav className="desktop-nav" aria-label="Primary navigation">
-          {/* <NavLink to="/" end>Home</NavLink> */}
+          <NavLink className="home-nav-link" to="/" end>Home</NavLink>
           {navGroups.map(group => (
             <div className="nav-item" key={group.title}>
               <button onClick={() => setOpen(open === group.title ? false : group.title)} aria-expanded={open === group.title}>{group.title}<span>⌄</span></button>
@@ -409,6 +409,7 @@ function Header() {
             <button className="drawer-close" onClick={() => setDrawer(false)} aria-label="Close navigation">×</button>
           </div>
           <nav className="drawer-nav" aria-label="Mobile navigation">
+            <Link className="drawer-home-link" to="/" onClick={() => setDrawer(false)}>Home</Link>
             {navGroups.map(group => (
               <details key={group.title}>
                 <summary>{group.title}</summary>

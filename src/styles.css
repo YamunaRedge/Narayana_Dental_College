@@ -358,7 +358,7 @@ body{color:var(--ink);font-family:"DM Sans",Arial,sans-serif}
 .brand{flex:0 0 auto}
 .brand img{display:block;width:220px;height:54px;object-fit:contain;object-position:left center;border-radius:0}
 .desktop-nav>a,.nav-item>button{color:#29405f}
-.desktop-nav>a.active,.desktop-nav>a:hover,.nav-item>button:hover{color:var(--blue)}
+.desktop-nav>a:hover,.nav-item>button:hover{color:var(--blue)}
 .desktop-nav>a:focus-visible,.nav-item>button:focus-visible,.header-actions button:focus-visible,.btn:focus-visible,.hero-admissions:focus-visible,.hero-tour-link:focus-visible{outline:3px solid #62a9e3;outline-offset:3px}
 .login-btn{background:var(--blue);border-radius:8px}
 .hero{color:var(--navy);background:
@@ -1197,6 +1197,47 @@ footer.premium-footer:after{content:"";position:absolute;width:420px;height:420p
 }
 
 /* Mobile header and viewport-safe sidebar */
+.desktop-nav .home-nav-link{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  height:62px;
+  padding:0 8px;
+  color:#263b5a;
+  font-size:11px;
+  font-weight:700;
+  white-space:nowrap;
+}
+.desktop-nav .home-nav-link:hover{
+  color:var(--blue);
+}
+.drawer-nav>.drawer-home-link{
+  min-height:48px;
+  display:flex;
+  align-items:center;
+  padding:12px 4px;
+  border-bottom:1px solid #edf1f6;
+  color:#17324f;
+  font-weight:800;
+}
+@media(max-width:1180px) and (min-width:901px){
+  .nav-wrap{gap:6px}
+  .brand img{width:180px}
+  .desktop-nav{flex:1;justify-content:center;gap:0}
+  .desktop-nav .home-nav-link,
+  .desktop-nav>a,
+  .nav-item>button{padding-inline:5px;font-size:10px}
+  .header-actions{margin-left:2px}
+  .login-btn{padding-inline:9px}
+}
+@media(max-width:1040px) and (min-width:901px){
+  .brand img{width:155px}
+  .desktop-nav .home-nav-link,
+  .desktop-nav>a,
+  .nav-item>button{padding-inline:4px;font-size:9.5px}
+  .nav-item>button span{margin-left:2px}
+  .login-btn{font-size:10px;padding-inline:8px}
+}
 .drawer-backdrop{
   position:fixed!important;
   inset:0!important;
