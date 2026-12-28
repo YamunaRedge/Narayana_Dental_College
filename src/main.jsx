@@ -412,6 +412,7 @@ function Header() {
               {open === group.title && <div className="mega-menu" id={`nav-menu-${group.title.toLowerCase().replace(/\s+/g, "-")}`}><div className="mega-title">{group.title}</div><div>{group.items.map(([name, href]) => href.startsWith("http") ? <ExternalLink href={href} key={name}>{name}<i>↗</i></ExternalLink> : href.startsWith("/") ? <ExternalLink href={`${BASE}${href}`} key={name}>{name}<i>↗</i></ExternalLink> : <Link to={`/${href}`} key={name}>{name}<i>›</i></Link>)}</div></div>}
             </div>
           ))}
+          <Link className="events-nav-link" to="/events.php">Events</Link>
           {/* <Link to="/contactus.php">Contact</Link> */}
         </nav>
         <div className="header-actions">
