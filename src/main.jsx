@@ -735,7 +735,30 @@ function Home() {
     ["College Fest","College_Fest_Inauguration-18-06-2026.pdf","Campus Life","College Fest Inauguration Day — 18th June 2026.",`${LOCAL_IMAGES}/college-fest-2026.jpg`],
     ["Independence Day","Independence_Day-15-08-2026.pdf","Celebration","Independence Day Celebration — 15th August 2026.",`${LOCAL_IMAGES}/independence-day-2026.jpg`]
   ];
-  return <>
+  const resources = [
+    { title: "NAAC", description: "Accreditation & documentation", badge: "GRADE A++", image: "/dental-images/NAAC.png", alt: "Illustration of the college accreditation emblem", href: `${BASE}/naac.php`, external: true, arrow: "↗" },
+    { title: "NIRF", description: "Ranking reports & data", badge: "TOP RANKED", image: "/dental-images/NIRF.png", alt: "Illustration of rankings, a trophy and rising chart", href: `${BASE}/pdf/NIRF-Narayana.pdf`, external: true, arrow: "↗" },
+    { title: "Disclosures", description: "Mandatory institutional reports", badge: "OFFICIAL DISCLOSURE", image: "/dental-images/DIS.png", alt: "Illustration of protected institutional documents", href: "/mandatory_disclosure.php", external: false, arrow: "›" },
+    { title: "Reports", description: "Annual reports & policies", badge: "ANNUAL ARCHIVE", image: "/dental-images/REP.png", alt: "Illustration of an annual report and institutional data", href: "/annual-reports.php", external: false, arrow: "›" }
+  ];
+  const resourcesRef = useRef(null);
+  useEffect(() => {
+    const section = resourcesRef.current;
+    if (!section) return undefined;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
+      section.classList.add("is-visible");
+      return undefined;
+    }
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        section.classList.add("is-visible");
+        observer.disconnect();
+      }
+    }, { threshold: 0.12 });
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
+  return <main className="home-page">
     <Hero/><HighlightStrip/><HomeHighlights/><NewsTicker/><QuickAccess/>
     <section className="section about-section"><div className="shell"><SectionTitle eyebrow="About Narayana Dental College & Hospital" title="A foundation for skilled, ethical dental professionals" text="Narayana Dental College & Hospital began in 2001 and continues to build an excellent learning environment through clinical facilities, academic discipline and patient care." action={<AcademicShowcase/>}/><div className="about-grid"><div className="about-image"><img src={`${LOCAL_IMAGES}/campus-hero.jpg`} alt="Narayana Dental College campus" loading="lazy" /><div className="image-badge"><strong>Since 2001</strong><span>Dental Education & Care</span></div></div><div className="about-copy"><div className="mini-label">Our Purpose</div><h3>Learning grounded in science, ethics and service.</h3><p>The college prepares dental professionals for responsible practice and community service through foundational sciences, clinical exposure and a strong culture of patient care.</p><div className="feature-list"><div><span>01</span><b>Clinical Excellence</b></div><div><span>02</span><b>Academic Rigor</b></div><div><span>03</span><b>Community Impact</b></div></div><Link className="text-link" to="/profile.php">Discover our profile <b>→</b></Link></div></div></div></section>
     <section className="section soft"><div className="shell"><SectionTitle eyebrow="Academic Programs" title="Comprehensive dental education" action={<div className="heading-actions"><Link className="btn outline" to="/undergraduate.php">UG Program</Link><Link className="btn outline" to="/postgraduate.php">PG Program</Link></div>}/><div className="program-grid"><article><span>BDS</span><h3>Undergraduate Program</h3><p>Foundational and clinical dental education aligned with university requirements.</p><Link to="/undergraduate.php">Explore UG →</Link></article><article><span>MDS</span><h3>Postgraduate Programs</h3><p>Specialized advanced training across established dental disciplines.</p><Link to="/postgraduate.php">Explore PG →</Link></article><article><span>CPD</span><h3>Academic Development</h3><p>Academic calendars, committees and continuing dental education resources.</p><Link to="/CDE.php">View resources →</Link></article></div></div></section>
@@ -808,8 +831,31 @@ function Home() {
       </div>
     </section>
     <section className="section soft"><div className="shell"><SectionTitle eyebrow="News & Announcements" title="Latest from our campus" action={<Link className="text-link" to="/events.php">View all events <b>→</b></Link>}/><div className="news-grid">{news.map(([title,href,category,text,image])=>href.endsWith(".pdf")?<ExternalLink href={`${BASE}/pdf/${href}`} className="news-card" key={title}><div className="news-image"><img src={image} alt="" /><span>{category}</span></div><div><h3>{title}</h3><p>{text}</p><b>View update →</b></div></ExternalLink>:<Link className="news-card" to={`/${href}`} key={title}><div className="news-image"><img src={image} alt="" /><span>{category}</span></div><div><h3>{title}</h3><p>{text}</p><b>View update →</b></div></Link>)}</div></div></section>
-    <section className="section resources"><div className="shell"><SectionTitle eyebrow="Institutional Resources" title="Transparent access to institutional information"/><div className="resource-grid"><ExternalLink href={`${BASE}/naac.php`}><span>NAAC</span><b>Accreditation & documentation</b><i>↗</i></ExternalLink><ExternalLink href={`${BASE}/pdf/NIRF-Narayana.pdf`}><span>NIRF</span><b>Ranking reports & data</b><i>↗</i></ExternalLink><Link to="/mandatory_disclosure.php"><span>Disclosures</span><b>Mandatory institutional reports</b><i>›</i></Link><Link to="/annual-reports.php"><span>Reports</span><b>Annual reports & policies</b><i>›</i></Link></div></div></section>
-  </>;
+    <section ref={resourcesRef} className="section resources" aria-labelledby="resources-title">
+      <div className="resources-shell">
+        <header className="resources-heading resource-reveal">
+          <span className="eyebrow">Institutional Resources</span>
+          <h2 id="resources-title">Transparent access to <span className="resource-underline">institutional</span> information</h2>
+        </header>
+        <div className="resource-grid">
+          {resources.map(resource => {
+            const content = <>
+              <span className="resource-card-badge">{resource.badge}</span>
+              <span className="resource-card-content">
+                <b className="resource-card-title">{resource.title}</b>
+                <span className="resource-card-description">{resource.description}</span>
+                <i className="resource-card-arrow" aria-hidden="true">{resource.arrow}</i>
+              </span>
+              <img className="resource-card-image" src={resource.image} alt={resource.alt} loading="lazy" decoding="async" />
+            </>;
+            return resource.external
+              ? <ExternalLink className="resource-card resource-reveal" href={resource.href} key={resource.title}>{content}</ExternalLink>
+              : <Link className="resource-card resource-reveal" to={resource.href} key={resource.title}>{content}</Link>;
+          })}
+        </div>
+      </div>
+    </section>
+  </main>;
 }
 
 const pageCopy = {
